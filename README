@@ -1,0 +1,77 @@
+*This project has been created as part of the 42 curriculum by samano.*
+
+# push_swap
+
+## Description
+
+`push_swap` is a 42 project where the goal is to sort a list of integers using two stacks and a limited set of operations.
+
+The program receives integers as command-line arguments, validates the input, checks for duplicates, and prints the operations needed to sort the numbers in ascending order.
+
+This project includes:
+- parsing and validation of input
+- duplicate detection
+- sorting for small inputs of 2, 3, 4, and 5 numbers
+- radix sort for bigger inputs
+- memory management
+- error handling
+
+## Instructions
+
+### Compile
+
+```bash
+make
+
+Recompile
+make re
+
+Run
+./push_swap 2 1 3
+./push_swap 3 2 1
+./push_swap "8 3 6 1 9 2"
+
+Test with checker
+ARG=$(python3 -c 'import random; print(*random.sample(range(5001), 100))')
+./push_swap $ARG | ./checker_Mac $ARG
+./push_swap $ARG | wc -l
+
+Error examples
+./push_swap 1 1
+./push_swap hello
+./push_swap 2147483648
+
+The program prints Error on invalid input.
+
+Resources
+
+I used the following resources while working on this project:
+
+the official 42 subject
+manual testing with checker
+norminette for coding style checks
+personal notes about linked lists, stacks, and radix sort
+
+AI was used to:
+
+explain project concepts
+help understand stack operations and radix sort
+help reorganize some functions to respect norm
+help write and structure the README
+
+AI was not used to blindly submit the whole work. I still tested, fixed, and integrated the code myself.
+
+Project structure
+main.c : program entry point
+parse.c : input parsing and validation
+init_stack.c : node creation, stack initialization, and memory freeing
+ops_swap.c : sa, sb, ss
+ops_push.c : pa, pb
+ops_rotate.c : ra, rb, rr
+ops_reverse_rotate.c : rra, rrb, rrr
+sort_small.c : sorting for 2 and 3 numbers
+sort_small_utils.c : sorting for 4 and 5 numbers
+sort_big.c : radix sort for bigger inputs
+ft_split.c and ft_split_utils.c : support for quoted arguments
+utils.c : helper functions
+error.c : error handling
